@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>GMiS サブページ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/GMiS-sub.png">
+
+  <script>
+  function loadTab(name) {
+    const content = document.getElementById("content");
+  
+    // ★ フィードバックは iframe で直接表示
+    if (name === "feedback") {
+      content.innerHTML = `
+        <iframe src="info/feedback.html"
+                style="width:100%; height:600px; border:none;">
+        </iframe>
+      `;
+    } else {
+      fetch(`info/${name}.html`)
+        .then(res => {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.text();
+        })
+        .then(html => {
+          content.innerHTML = html;
+        })
+        .catch(err => {
+          content.innerHTML = "<p>読み込み失敗</p>";
+          console.error(err);
+        });
+    }
+  
+    document.querySelectorAll(".tab-button")
+      .forEach(btn => btn.classList.remove("active"));
+  
+    const btn = document.getElementById("btn-" + name);
+    if (btn) btn.classList.add("active");
+  
+    history.replaceState(null, "", `?tab=${name}`);
+  }
+  
+  document.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(location.search);
+    loadTab(params.get("tab") || "feedback");
+  });
+  </script>
+
+
+</head>
+
+<body class="info-bg">
+    <!-- ヘッダー -->
+    <header class="header-area">
+        <img src="images/banner2.png"
+           style="width: 50vh; margin: 0 auto; margin-bottom: 10px;"
+           draggable="false">
+
+        <div class="header-bottom">
+        <!-- タブ一覧 -->
+            <div class="tab-buttons">
+                <button id="btn-about" class="tab-button" onclick="loadTab('about')">GMiSとは</button>
+                <button id="btn-game" class="tab-button" onclick="loadTab('game')">ゲーム情報</button>
+                <button id="btn-version" class="tab-button" onclick="loadTab('version')">更新履歴</button>
+                <button id="btn-feedback" class="tab-button" onclick="loadTab('feedback')">バグ報告・要望</button>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- 枠内コンテンツ-->
+    <!-- 別のhtmlファイルから引用 -->
+    <div class="box2">
+        <div id="content" class="tab-content"></div>
+    </div>
+
+
+  <script>
+    // 画像ドラッグ禁止
+    document.addEventListener("dragstart", e => e.preventDefault());
+    // 右クリック禁止
+    document.addEventListener("contextmenu", e => e.preventDefault());
+  </script>
+
+</body>
+</html>

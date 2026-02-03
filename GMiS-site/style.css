@@ -1,0 +1,315 @@
+/* --- フォント読み込み ----------------------------------- */
+
+/* 本文：ロゴたいぷゴシック */
+@font-face {
+  font-family: "LogoGothic";
+  src: url("/fonts/LogoTypeGothic.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ボタン：Kaisotai-Next-UP-B */
+@font-face {
+  font-family: "KaisotaiBold";
+  src: url("/fonts/Kaisotai-Next-UP-B.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* タイトル：RomanYuki（※ttcから変換したなら要注意） */
+@font-face {
+  font-family: "RomanYuki";
+  src: url("/fonts/RomanMinchoEG-Ultra-SJIS-01.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* フェードアニメーション */
+@keyframes fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+
+
+
+/* --- クラス ----------------------------------- */
+
+/* 全体 */
+body {
+    margin: 0;
+    font-family: "LogoGothic";
+    color: #eee;
+    background: #0c011e;
+    min-height:100vh;
+}
+
+/* 見出し */
+.title {
+  font-family: "RomanYuki", sans-serif;
+  font-size: 32px;
+  font-weight:normal;
+  padding: 0px 5px 0px 20px;
+  text-shadow:
+     2px  2px 1px #e73763be,
+    -2px -2px 1px #5381ffbe,
+     2px -2px 1px #5381ff88,
+    -2px  2px 1px #5381ff88;
+}
+
+/* バージョン情報 */
+.version {
+  font-family: "KaisotaiBold", sans-serif;
+  font-size: 20px;
+  font-weight: normal;
+  text-align: center;
+  color: #ff6e8b;
+  text-decoration:underline;
+  margin-bottom: 15px;
+}
+
+/* バナー */
+.banner {
+  width: 100%;
+  max-width: 700px;
+  display: block;
+  margin: auto;
+}
+
+.player iframe {
+  width: 90%;
+  max-width: 480px;
+  height: 360px;
+  border: none;
+  display: block;
+  margin: 20px auto;
+}
+
+.download {
+  color: #fff;
+  background: #444;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.buttons a {
+  display: inline-block;
+  padding: 5px 20px;
+  margin: 10px;
+  background: #49679093;
+  color: white;
+  font-family: "KaisotaiBold";
+  text-shadow:
+    2px  2px  1px #0c011e,
+   -1px  1px  0px #0c011e,
+    1px -1px  0px #0c011e,
+   -1px -1px  0px #0c011e;
+  border-radius: 6px;
+}
+
+/* 枠線 */
+.box1 {
+  background: #04000979;        /* 枠線内の塗りつぶし */
+  border: 2px solid #dff4f8;     /* 内側の線 */
+  border-radius: 8px;        /* 丸角 */
+  padding: 0px;
+  width: 600px;
+  margin:0 auto; /*中央揃え*/
+
+  /* 外側の線を疑似的に作る */
+  box-shadow:
+    0 0 0 1px #040009,
+    0 0 0 3px #dff4f8;
+}
+
+.box2 {
+  background: #04000979;        /* 枠線内の塗りつぶし */
+  border: 2px solid #dff4f8;     /* 内側の線 */
+  border-radius: 8px;        /* 丸角 */
+  padding: 10px;
+  width: 600px;
+  margin:0 auto; /*中央揃え*/
+
+  /* 外側の線を疑似的に作る */
+  box-shadow:
+    0 0 0 1px #040009,
+    0 0 0 3px #dff4f8;
+}
+
+.box3 {
+  background: #04000979;        /* 枠線内の塗りつぶし */
+  border: 1px solid #dff4f8;     /* 内側の線 */
+  border-radius: 4px;        /* 丸角 */
+  padding: 0px 20px 0px 20px;
+  width: 550px;
+  margin:0 auto; /*中央揃え*/
+}
+
+/* タイトル画像を表示するための共通クラス */
+.title-image {
+  width: auto;
+  height: 70px;
+  background-size: contain;   /* 画像を縮小して収める */
+  background-repeat: no-repeat;
+  margin-left: 0px;
+  filter:
+    drop-shadow( 0.5px  0.5px 1px #ff2181ef)
+    drop-shadow(-0.5px -0.5px 1px #2b78ffe1)
+    drop-shadow( 0.5px -0.5px 0.5px #a353ff39)
+    drop-shadow(-0.5px  0.5px 0.5px #a353ff39);
+}
+
+/* 区切り線 */
+.line {
+  border-top: 2px dashed #dff4f8;
+  max-width: 580px;
+  margin: 10px auto;
+}
+.line2 {
+  border-top: 2px solid #dff4f8;
+  width: 623px;
+
+  position: relative;
+  left: 50%; /* 親の中央まで移動 */
+  transform: translateX(-50%); /* 自身の半分だけ戻す */
+
+  margin: 10px auto;
+}
+
+/* ヘッダー */
+.header-area {
+    width:100%;
+    height: 100px;
+    background: #1f115d ;
+    color: #dff4f8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content:center;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* ヘッダーが他の要素の下に隠れないように */
+}
+
+/* ヘッダーの上段（タイトル） */
+.header-top {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* ヘッダーの下段（ボタン群） */
+.header-bottom {
+  text-align: center;
+}
+
+
+/* サブページ背景 */
+.info-bg {
+  background: #0c011e;
+}
+
+/* タブ場所 */
+.tab-container {
+  max-width: 600px;
+  margin: auto;
+  background: rgba(0,0,0,0.6);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* タブ郡 */
+.tab-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin:0 auto;
+}
+
+/* タブ単一 */
+.tab-button {
+  padding: 5px 20px;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-family: "KaisotaiBold";
+  text-shadow:
+    2px  2px  1px #0c011e,
+   -1px  1px  0px #0c011e,
+    1px -1px  0px #0c011e,
+   -1px -1px  0px #0c011e;
+}
+
+.tab-button.active {
+  background: #e73763;
+}
+
+.tab-content {
+  display: block;
+  margin-top: 20px;
+  animation: fade 0.2s ease-in-out;
+}
+
+.content-img {
+  width: 100%;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+/* スマホ最適化 */
+@media (max-width: 600px) {
+    /* 全体 */
+    body{
+        font-size: 14px;
+    }
+
+    /* ヘッダーやタブ */
+    .header-nav{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* 横幅可変 */
+    .container {
+        width: 90%;
+        max-width: 800px;
+        margin:0 auto;
+    }
+
+    /* 余白の調整 */
+    .section{
+        padding: 10px;
+        margin: 10px 0;
+    }
+
+    /* 画像のはみだし防止 */
+    img{
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* ボタン郡 */
+    .tab-buttons {
+        padding: 12px 20px;
+        font-size: 16px;
+        flex-direction: column;
+    }
+
+    /* 縦並び */
+    .row {
+        flex-direction: column;
+    }
+
+    /* 高さ */
+    .box {
+        height: 50vh;
+    }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>GMiS トップページ</title>
+  <meta name="viewport" content="width= 800, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/GMiS-top.png">
+  
+</head>
+
+<body>
+
+  <!-- タイトル画像（バナー） -->
+  <header>
+    <img src="images/banner.png" class="banner" draggable="false" alt="GRAVE MIST in Scratch">
+    <div class="version"> ver. 0.5.0 </div>
+  </header>
+
+  <!-- 枠 -->
+  <div class = box1>
+    <!-- sb3 再生 -->
+       <div class="player">
+      <iframe
+        src="https://turbowarp.org/embed?project_url=https://raw.githubusercontent.com/GreatJamy/GMiS/main/GRAVEMISTinScratch.sb3?v=2"
+        allowfullscreen>
+      </iframe>
+    </div>
+  
+    <!-- sb3 ダウンロード -->
+    <p style="text-align: center;">
+      <a href="https://raw.githubusercontent.com/GreatJamy/GMiS/main/GRAVEMISTinScratch.sb3?v=2" download>このsb3ファイルをダウンロード</a>
+    </p>
+    
+  </div>
+
+  <div class = line></div>
+
+  <div class = box1>
+    <!-- 他のページへのボタン -->
+    <div style="text-align: center;" class="buttons">
+      <a href="info.html?tab=about" target="_blank">GMiSとは</a>
+      <a href="info.html?tab=game" target="_blank">ゲーム情報</a>
+      <a href="info.html?tab=version" target="_blank">更新履歴</a>
+      <a href="info.html?tab=feedback" target="_blank">バグ報告・要望</a>
+    </div>
+    <p style="font-size: 50%; text-align:center;">※別タブで開きます</p>
+  </div>
+
+  <script>
+    // 画像のドラッグ禁止
+    document.addEventListener("dragstart", e => e.preventDefault());
+
+    // 右クリック禁止
+    document.addEventListener("contextmenu", e => e.preventDefault());
+  </script>
+
+</body>
+</html>
